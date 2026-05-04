@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusrat Tabassum Oyshi — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #f5f0e8;
+            --card: #fffef9;
+            --text: #1a1a1a;
+            --muted: #6b6560;
+            --accent: #c2410c;
+            --accent-light: #fed7aa;
+            --border: #e8e3d8;
+            --shadow: 0 2px 16px rgba(0,0,0,0.07);
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 80% 10%, #fde8d0 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, #e8e3d8 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 32px 100px;
+        }
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 40px;
+            align-items: start;
+            margin-bottom: 64px;
+            animation: rise 0.7s ease both;
+        }
+        .header-text h1 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.3px;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .tagline {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--accent-light);
+            border-radius: 100px;
+            padding: 4px 12px;
+        }
+        .header-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .photo-frame {
+            width: 210px;
+            height: 260px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            animation: rise 0.7s 0.1s ease both;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.5s ease;
+        }
+        .photo-frame:hover img { transform: scale(1.05); }
+        .section { margin-bottom: 48px; animation: rise 0.7s ease both; }
+        .section:nth-child(3) { animation-delay: 0.1s; }
+        .section:nth-child(4) { animation-delay: 0.2s; }
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        .bio-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 36px;
+            box-shadow: var(--shadow);
+        }
+        .bio-card p {
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.85;
+            color: var(--muted);
+            max-width: 580px;
+        }
+        .bio-card p strong { color: var(--text); font-weight: 400; }
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .doc-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            min-height: 130px;
+        }
+        .doc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.11);
+            border-color: var(--accent);
+        }
+        .doc-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .doc-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .doc-name { font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+        .doc-sub { font-size: 0.78rem; color: var(--muted); }
+        .doc-arrow {
+            align-self: flex-end;
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-top: 16px;
+            transition: transform 0.2s ease;
+        }
+        .doc-card:hover .doc-arrow { transform: translateX(4px); }
+        footer {
+            margin-top: 64px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 560px) {
+            header { grid-template-columns: 1fr; }
+            .photo-frame { width: 120px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header>
+        <div class="header-text">
+            <p class="tagline">Personal Portfolio</p>
+            <h1>Nusrat Tabassum Oyshi</h1>
+            <div class="header-badge">CSE Student</div>
+        </div>
+        <a href="image.jpg" target="_blank" style="text-decoration:none;">
+            <div class="photo-frame">
+                <img src="image.jpg" alt="Nusrat Tabassum Oyshi">
+            </div>
+        </a>
+    </header>
+
+    <section class="section">
+        <div class="section-label">About Me</div>
+        <div class="bio-card">
+            <p>
+                I am a Computer Science and Engineering student passionate about
+                programming, software development, and problem solving. I enjoy learning new
+                technologies and building practical applications. My goal is to become a skilled
+                software developer and contribute to meaningful software projects
+                that make a real difference.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-label">Documents</div>
+        <div class="docs-grid">
+            <a href="resume.pdf" target="_blank" class="doc-card">
+                <div>
+                    <div class="doc-icon">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <div class="doc-name">Resume</div>
+                    <div class="doc-sub">One-page CV · PDF</div>
+                </div>
+                <div class="doc-arrow">→</div>
+            </a>
+            <a href="best_ui.pdf" target="_blank" class="doc-card">
+                <div>
+                    <div class="doc-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="doc-name">Best UI</div>
+                    <div class="doc-sub">UI Analysis — Great Design · PDF</div>
+                </div>
+                <div class="doc-arrow">→</div>
+            </a>
+            <a href="worst_ui.pdf" target="_blank" class="doc-card">
+                <div>
+                    <div class="doc-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <div class="doc-name">Worst UI</div>
+                    <div class="doc-sub">UI Analysis — Poor Design · PDF</div>
+                </div>
+                <div class="doc-arrow">→</div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 &bull; Nusrat Tabassum Oyshi
+    </footer>
+</div>
+</body>
+</html>
